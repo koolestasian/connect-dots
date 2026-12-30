@@ -1,0 +1,14 @@
+{
+  "name": "koolestasian",
+  "description": "Claude Code plugins by koolestasian.",
+  "owner": {
+    "name": "koolestasian"
+  },
+  "plugins": [
+    {
+      "name": "connect-dots",
+      "source": "./",
+      "description": "Find testable connections between fields that do not read each other, with a source on each side."
+    }
+  ]
+}
