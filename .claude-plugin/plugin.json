@@ -1,6 +1,6 @@
 {
   "name": "connect-dots",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Find testable connections between fields that do not read each other, with a source on each side.",
   "author": { "name": "koolestasian" },
   "homepage": "https://github.com/koolestasian/connect-dots",

@@ -1,12 +1,13 @@
 ---
 name: connect-dots
 description: Find testable connections across fields using causal chains, shared mechanisms and independent traces of a hidden cause. Check evidence and prior work. Works in any project and on any subject - research, product, business, engineering, writing, policy. Use when the user says connect the dots, asks what other fields know about a problem, asks where something is heading or where an opening is, is stuck on a problem that its own field has not solved, or is about to choose a direction.
-argument-hint: [subject, problem or trend]
 ---
 
-Find a testable connection between fields. Separate what each source measured, what you infer, and what appears new within the search.
+Find a testable connection between fields and show the user how to get ahead of it. Separate what each source measured, what you infer, what appears new within the search and what you recommend.
 
-Subject: `$ARGUMENTS`. If that is empty, take the main open problem in this conversation, then the one the project's own notes put first. Say in one line which you took.
+Use the subject, problem or trend in the user's request or skill invocation. If none is given, take the main open problem in this conversation, then the one the project's own notes put first. Say in one line which you took.
+
+Use the host's available tools and respect its permissions. If parallel agents are unavailable or limited, work in batches or use the sequential procedure in step 4. Disclose missing checks and never count a self-review as independent.
 
 Look for three patterns.
 
@@ -39,18 +40,25 @@ For a chain ask whether A changes B and whether changing B could move C in the r
 7. **Add it to the map.** One line for each sourced half, near and far, including those whose partner failed. Use the quantities actually measured in that field. Keep proposed transfers separate. A later run may supply it. Review legacy `no_effect` notes for missing bounds and proxy mismatches before treating them as settled. Then run `dots.py`. It walks links from every earlier run and prints chains that nobody proposed. Check those the same way.
 8. **Say what else must be true.** State a prediction that could fail. Choose what the new mechanism predicts and the field's own explanation does not. Before looking, specify the population, comparison, expected direction, meaningful size, deadline and what would favor the rival. Respect project data rules. Label retrospective checks exploratory. Score the exact prediction even when it loses. A clean contradiction rejects that prediction within its scope. A proxy mismatch, missing outcome or imprecise estimate leaves the broader mechanism unresolved. Park it with one specific observation that would reopen it. Never rescue the original score by changing the test. Record only measured relations on the map. Keep unresolved predictions in the report.
 
+9. **Turn each connection into a decision.** For every bet, prediction or useful connection you present, put the action beside it. Work back from the user's goal. If this happens, what gets scarce, who feels it first, and what could the user have ready before everyone else reacts?
+   - **Prepare now.** Give one specific, inexpensive step and what it produces. Explain why starting early helps and what stays useful if the forecast misses. Prefer a step within the user's control.
+   - **If X, do Y.** Name an observable early signal, where and when to check, and the concrete move it unlocks. The signal should arrive while there is still time to act. If the forecast itself comes true, say how to use the preparation. Label suggested thresholds as judgment calls. Keep the forecast's original resolution rule separate.
+   - **Stop or switch.** Give the observation or deadline that makes further effort a bad trade and what to do instead. For a weak clue, the best action can be to wait for a specific trigger. If nothing would change a decision, say so. Never manufacture a business opportunity.
+
+   Keep this brief. If several bets share one useful first step, show it once and point to it from each. Prioritize by lead time, downside and usefulness across outcomes as well as probability. For a product idea, name the prospective buyer and the smallest test of demand before building. Recommend actions within the user's constraints. A forecast gives no authority to spend, publish, trade or contact anyone.
+
 Do not rank ideas by how novel a model finds them, or by how many keywords they share. In the tests we found and ran, neither picked out the real ones.
 
 ## The tools
 
-Both need only Python, no packages:
+Both scripts use the Python standard library. Resolve `<skill-dir>` to the directory containing this SKILL.md, normally `~/.agents/skills/connect-dots`. Substitute its absolute path before running these commands. Keep the working directory in the user's project so the right map is selected.
 
 ```
-uv run --no-project python "${CLAUDE_SKILL_DIR}/scripts/bridges.py" "subject" "candidate"
-uv run --no-project python "${CLAUDE_SKILL_DIR}/scripts/dots.py" [word ...] [--names] [--map FILE]
+uv run --no-project python "<skill-dir>/scripts/bridges.py" "subject" "candidate"
+uv run --no-project python "<skill-dir>/scripts/dots.py" [word ...] [--names] [--map FILE]
 ```
 
-Without `uv`, use `python3` or `python` (3.10 or later). If the path above was not filled in, the scripts are in `scripts/` beside this file. `bridges.py` sends the words you type to OpenAlex, a public index of papers.
+Without `uv`, use `python3` or `python` (3.10 or later). If the host cannot run scripts, compare the sourced links manually and disclose that the automated checks were skipped. `bridges.py` sends the words you type to OpenAlex, a public index of papers.
 
 ## The map
 
@@ -66,13 +74,17 @@ Run `dots.py` from the project's folder, or name the file with `--map`; it print
 
 Lead with the strongest testable inference, odds and resolution rule for forecasts. Score evidence, novelty and practical value separately. For the best unresolved clue, give the rival, cheapest deciding observation and stop condition. Then give the few that survived, strongest first. For each: the relationship in one plain sentence; the two halves with their sources and numbers; how many papers join them and what chance would give, if you counted; what it predicts; the best reason it may be wrong; and what it changes in the work at hand. Then how many links were proposed and how many survived, and why the best of the rest died. None is a fine answer; then give the nearest miss and what killed it. Say which links only appeared when the halves were read side by side, and how many of the hidden known links came back. Useful ideas with only one side sourced are not links: at most three, one line each, under a heading that says so.
 
-What comes out is a lead, not a finding. If the project has its own rules for evidence, bets or experiments, they decide what happens next.
+Before finishing, check that every retained prediction or connection has its own actionable advice. Lead the recommendations with the one move worth making first. When saving bets, keep the actions beside them or link them by ID, preserving the original odds and tests.
+
+These are leads. If the project has its own rules for evidence, bets or experiments, they decide what happens next.
 
 ## Keep private things private
 
 Searches, `bridges.py` and the shared map get the plain sentence and public facts only: no names, client details, unpublished numbers or code from the project. Nothing about private individuals.
 
 ## Examples
+
+**From forecast to action (illustrative).** If employers start closing jobs at an application cap, a good work sample takes longer to prepare than the window may stay open. Draft one now. Check the next ten suitable postings on employer sites. If two close before your next daily check, turn on instant alerts just for those employers and attach the relevant sample after checking fit. Otherwise keep the daily digest. Two in ten is a suggested time-management rule. It does not tell us why the jobs closed.
 
 **A chain (Don Swanson, 1988).** Papers on migraine described spasm of blood vessels and a wave of silence crossing the brain. Papers on magnesium showed that it lowers both. Up to 1987 only a couple of papers mentioned the two together. He started from what was known to move migraine and looked for anything elsewhere that moved the same things. He proposed that magnesium helps migraine; trials came later, with mixed results.
 
